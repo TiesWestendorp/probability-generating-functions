@@ -1,0 +1,24 @@
+{
+  "name": "probability-generating-functions",
+  "description": "Library for fast exact probability distribution calculations.",
+  "version": "0.0.1",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ties Westendorp",
+  "homepage": "https://github.com/TiesWestendorp/probability-generating-functions#readme",
+  "bugs": "https://github.com/TiesWestendorp/probability-generating-functions/issues",
+  "repository": {
+    "url": "https://github.com/TiesWestendorp/probability-generating-functions",
+    "type": "git"
+  },
+  "keywords": [
+  ],
+  "devDependencies": {
+    "jest": "^30.5.2"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "main": "lib/probability-generating-functions.js",
+  "module": ""
+}
