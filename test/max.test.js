@@ -37,4 +37,14 @@ describe('max', () => {
         expect.closeTo(1/6, 5)
     ]))
   })
+
+  test('the maximum of three d4 variables behaves as expected', () => {
+    expect(PGF.max([d4, d4, d4])).toEqual(new PGF([
+        0,
+        expect.closeTo(1/64, 5),
+        expect.closeTo(7/64, 5),
+        expect.closeTo(19/64, 5),
+        expect.closeTo(37/64, 5)
+    ]))
+  })
 })
