@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/styles/default.min.css">
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/highlight.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fractions@1.0.2/Fraction.min.js"></script>
+        <script src="../lib/probability-generating-functions.js"></script>
+        <script>hljs.highlightAll()</script>
+    </head>
+    <body>
+        <h1>Exact fractional calculation</h1>
+        <p>
+            To run this example, run a HTTP server from the repository root, and serve this file through there. For example by running <code>python -m http.server 8000</code> in your console and navigating to <a href="http://localhost:8000/examples/dnd_attack_zombie_with_longsword.html">this URL</a>.
+        </p>
+        <p>
+            The code below is editable.
+        </p>
+        <pre contenteditable="true" spellcheck="false"><code id="codeToExecute" class="language-javascript">function fractionalDie(numberOfSides) {
+  return new PGF(PGF.die(numberOfSides).distribution.map(x => new Fraction(x)));
+}
+function fractionalConstant(constant) {
+  return new PGF(PGF.constant(constant).distribution.map(x => new Fraction(x)));
+}
+
+const proficiencyBonus = 2;
+const strengthBonus = 3;
+const armorClass = 8;
+
+const attackDie = fractionalDie(20);
+const attackRoll = PGF.add([attackDie, fractionalConstant(proficiencyBonus + strengthBonus)]);
+const damageDie = fractionalDie(8);
+
+const missChance = Math.max(
+    attackRoll.probabilityLessThan(armorClass),
+    attackDie.probabilityLessThanOrEqualTo(1)
+);
+const critChance = attackDie.probabilityGreaterThanOrEqualTo(20);
+const hitChance = 1 - critChance - missChance;
+
+let pgf = PGF.mix([
+  [fractionalConstant(0), missChance],                                              // When missing, deal no damage at all
+  [PGF.add([damageDie, fractionalConstant(strengthBonus)]), hitChance],             // When hitting, deal damage equal to damage die plus strength bonus
+  [PGF.add([damageDie.multiply(2), fractionalConstant(strengthBonus)]), critChance] // When critting, deal damage equal to damage die rolled twice plus strength bonus
+]);
+
+console.warn(pgf.distribution);
+const { svg } = await mermaid.render('graphOutput',  pgf.toMermaid());
+document.getElementById("diagram").innerHTML = svg;</code></pre>
+        <button onclick="executeCode()">Run code</button>
+        <script>async function executeCode(id) { eval(`(async () => { ${document.getElementById("codeToExecute").textContent} })()`) }</script>
+        <pre id="diagram"></pre>
+    </body>
+</html>
