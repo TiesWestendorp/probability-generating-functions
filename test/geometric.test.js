@@ -18,6 +18,7 @@ describe('geometric', () => {
     for (let index = 0; index < distribution.length - 1; index += 1) {
         expect(distribution[index + 1] / distribution[index]).toEqual(expect.closeTo(0.5, 5))
     }
+    expect(distribution.length).toEqual(101)
   })
 
   test('approximates a geometric distribution (4/5)', () => {
@@ -25,5 +26,6 @@ describe('geometric', () => {
     for (let index = 0; index < distribution.length - 1; index += 1) {
         expect(distribution[index + 1] / distribution[index]).toEqual(expect.closeTo(0.75, 5))
     }
-    })
+    expect(distribution.length).toEqual(101)
+  })
 })
