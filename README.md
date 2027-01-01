@@ -1,4 +1,4 @@
-# probability-geneerating-functions
+# probability-generating-functions
 
 This library offers a way to calculate exact probability distributions of the non-negative integers, and to compose them in various ways.
 
