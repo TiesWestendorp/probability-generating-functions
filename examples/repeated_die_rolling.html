@@ -1,0 +1,28 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/styles/default.min.css">
+        <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.13.0/build/highlight.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"></script>
+        <script src="../lib/probability-generating-functions.js"></script>
+        <script>hljs.highlightAll()</script>
+    </head>
+    <body>
+        <h1>Repeated die rolling</h1>
+        <p>
+            To run this example, run a HTTP server from the repository root, and serve this file through there. For example by running <code>python -m http.server 8000</code> in your console and navigating to <a href="http://localhost:8000/examples/dnd_attack_zombie_with_longsword.html">this URL</a>.
+        </p>
+        <p>
+            The code below is editable.
+        </p>
+        <pre contenteditable="true" spellcheck="false"><code id="codeToExecute" class="language-javascript">// Roll a six-sided die until a 5 or 6 comes up. Repeat this ten times. What is the probability you needed less than 30 rolls?
+const singleGame = PGF.geometric(PGF.die(6).probabilityGreaterThanOrEqualTo(5)).add(PGF.constant(1)); // Add 1 to also count the roll on which success is achieved.
+
+// After 10 games, how likely is it we needed less than 30 rolls in total?
+const multipleGames = singleGame.multiply(10);
+const outcome = multipleGames.probabilityLessThanOrEqualTo(30);
+document.getElementById("outcome").innerHTML = `${outcome * 100}%`;</code></pre>
+        <button onclick="executeCode()">Run code</button>
+        <script>async function executeCode(id) { eval(`(async () => { ${document.getElementById("codeToExecute").textContent} })()`) }</script>
+        <pre id="outcome"></pre>
+    </body>
+</html>
